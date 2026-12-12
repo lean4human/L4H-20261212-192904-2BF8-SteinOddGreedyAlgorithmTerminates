@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The starting value satisfies $x\\in\\mathbb{Q}$ and $0<x<1$.",
+      "id": "positive-proper-rational",
+      "lean_fragment": "∀ x : ℚ, x ∈ Set.Ioo 0 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In lowest terms $x=a/b$ with $\\gcd(a,b)=1$ and $b>0$, the denominator $b$ is odd.",
+      "id": "odd-reduced-denominator",
+      "lean_fragment": "Odd x.den →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set the initial remainder to $r_0=x$.",
+      "id": "initial-remainder",
+      "lean_fragment": "SteinOddGreedy.remainder { n | Odd n } x u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive odd integer",
+      "id": "odd-denominator-choice",
+      "lean_fragment": "SteinOddGreedy.remainder { n | Odd n } x u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $n_k$ be the least positive odd integer absent from $n_0,\\ldots,n_{k-1}$ for which $1/n_k\\le r_k$.",
+      "id": "least-admissible-denominator",
+      "lean_fragment": "    let n := sInf { n | n ∈ A ∧ 1 / x ≤ n }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "absent from $n_0,\\ldots,n_{k-1}$",
+      "id": "no-denominator-reuse",
+      "lean_fragment": "    | t + 1 => SteinOddGreedy.remainder (A \\ {n}) rem t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $r_{k+1}=r_k-1/n_k$ and stop when the remainder is zero.",
+      "id": "remainder-update",
+      "lean_fragment": "  if x ≤ 0 then 0 else\n    let n := sInf { n | n ∈ A ∧ 1 / x ≤ n }\n    let rem := x - 1 / n\n    match t with\n    | 0 => rem\n    | t + 1 => SteinOddGreedy.remainder (A \\ {n}) rem t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does some finite step reach $r_k=0$ for every $x$ satisfying the assumptions?",
+      "id": "finite-termination",
+      "lean_fragment": "    ∃ t : ℕ, ∀ u : ℕ, t ≤ u → SteinOddGreedy.remainder { n | Odd n } x u = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-064eca1a5f0883d1f90ad1b433bd94db90006c4f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the positive proper rational inputs, the distinct odd-denominator greedy choices, and termination at an exact zero remainder.",
+      "credit": "S. K. Stein posed the question in a 1958 personal communication recorded by Paul Erdős and Ronald L. Graham. B. M. Stewart and R. Breusch independently proved the finite representation result in 1954. Joel Louwsma and Joseph Martino studied prescribed expansion lengths under a convention that permits repetition.",
+      "motivation": "A positive rational with odd reduced denominator has a finite representation by distinct odd-denominator unit fractions. Stein asks whether choosing the largest available unit fraction at every step always produces such a representation.",
+      "statement": "Set the initial remainder to $r_0=x$. Whenever $r_k>0$, let $n_k$ be the least positive odd integer absent from $n_0,\\ldots,n_{k-1}$ for which $1/n_k\\le r_k$. Set $r_{k+1}=r_k-1/n_k$ and stop when the remainder is zero.\n\nDoes some finite step reach $r_k=0$ for every $x$ satisfying the assumptions?",
+      "title": "Stein’s question on termination of the odd greedy algorithm for Egyptian fractions"
+    },
+    "zh": {
+      "contribution": "形式化命题明确规定正真分数的输入范围、奇分母互异的贪心选择和以余数恰为零判定有限终止。",
+      "credit": "S. K. Stein 在一九五八年的私人通信中提出问题，Paul Erdős 和 Ronald L. Graham 在书中记录。B. M. Stewart 和 R. Breusch 于一九五四年独立证明有限表示的存在性。Joel Louwsma 和 Joseph Martino 在允许重复的约定下研究指定展开长度。",
+      "motivation": "既约分母为奇数的正有理数可以写成有限个分母互异的奇分母单位分数之和。Stein 问每步取能扣除的最大未用单位分数是否总能构造出这样的表示。",
+      "statement": "令初始余数为 $r_0=x$。当 $r_k>0$ 时，在尚未出现在 $n_0,\\ldots,n_{k-1}$ 中、且满足 $1/n_k\\le r_k$ 的正奇数中选取最小的 $n_k$。令 $r_{k+1}=r_k-1/n_k$。余数为零时停止。\n\n对满足假设的每个 $x$，上述算法是否都会在有限步后达到 $r_k=0$？",
+      "title": "Stein 的奇分母埃及分数贪心算法终止问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192904-2BF8-SteinOddGreedyAlgorithmTerminates",
+  "review_scope": {
+    "boundary_cases": "零和一在初值范围之外。一是奇数，但其倒数在正真分数的所有可达步都过大。减到零时可以立即停止。非正输入的兜底分支在可达路径只接收零。",
+    "correspondence": {
+      "conclusion": "每个合格初值都有一个有限的归零步数。冻结目标把上游的最终为零直接写成存在索引阈值，其后的全部余数均为零。",
+      "correspondence": "允许集合始于全部奇自然数。正余数时合资格集合始终非空，扣减保持非负。余数达到零后保留为零，因此有限次首次归零与上游的最终恒零等价。",
+      "definitions": "冻结 Lean 保留上游余数函数的递归。对正余数，从当前集合选倒数不超过余数的最小分母，扣除其倒数并将它从集合删除。",
+      "hypotheses": "输入是严格在零和一之间的有理数，其最简正分母为奇数。一个有理数有奇分母表示当且仅当其最简分母为奇数。",
+      "reviewer": "site-review-u9pGXxh4TUeK5P9zG5nohXtHUlk3EZZ13hr3X0katbI",
+      "scope": "审核针对第 282 题第一问，涵盖 Stein 的互异奇分母规则。原书的全部正有理数表述仍可由正真分数情形推出。中英冻结题面及假设各十四处公式均通过同版 KaTeX 严格解析。",
+      "source_statement": "Erdős 和 Graham 一九八〇年著作第 4 节印刷页 30 第一段和第三段分别给出贪心规则和 Stein 的奇分母问题。印刷页 122 将一九五八年的引文记为 Stein 的私人通信。Erdős 第 282 题的第一问明确写出正真分数范围。"
+    },
+    "dependencies": "冻结余数函数使用 Mathlib，定义主体保留固定上游的候选条件、扣减和递归。导入与声明名称有所调整。冻结目标展开上游最终相等的自然数量词。学术引文中的表示存在性和有限长度结果提供背景。Lean 的编译核验由服务端负责。",
+    "domains": "初值和余数在有理数中取值，分母和步数在自然数中取值。上游和冻结余数函数都以自然数集合表示当前可用分母，目标把初始集合固定为奇自然数。",
+    "nonvacuity": "三分之一满足全部输入前提并一步归零。任何有限步后若余数仍正，未用奇数仍无界，所以候选非空。",
+    "preparer": "site-publication-064eca1a5f0883d1f90ad1b433bd94db90006c4f",
+    "reviewer": "site-review-u9pGXxh4TUeK5P9zG5nohXtHUlk3EZZ13hr3X0katbI",
+    "source_sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd",
+    "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. K. Stein"
+    ],
+    "locator": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Section 4, page 30, Stein’s question in the third paragraph. Page 122 records Stein’s 1958 personal communication.",
+    "path": "README.md",
+    "prior_credit": "S. K. Stein posed the question, as recorded by Paul Erdős and Ronald L. Graham. B. M. Stewart and R. Breusch independently proved existence of finite expansions with distinct odd denominators in 1954. Joel Louwsma and Joseph Martino later obtained results for prescribed finite lengths under a convention that permits repetitions.",
+    "revision": "064eca1a5f0883d1f90ad1b433bd94db90006c4f",
+    "sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd"
+  },
+  "source_digest": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd",
+  "sources": {
+    "README.md": {
+      "sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2025 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n/-- The remainder after at most t + 1 greedy steps, with each denominator used at most once.\nAdapted from FormalConjectures/ErdosProblems/282.lean at 9bc65daced6ad17f08f3fada894af359ce75c38b. -/\nnoncomputable def SteinOddGreedy.remainder (A : Set ℕ) (x : ℚ) (t : ℕ) : ℚ :=\n  if x ≤ 0 then 0 else\n    let n := sInf { n | n ∈ A ∧ 1 / x ≤ n }\n    let rem := x - 1 / n\n    match t with\n    | 0 => rem\n    | t + 1 => SteinOddGreedy.remainder (A \\ {n}) rem t\n\n/-- Every positive proper rational with odd reduced denominator has a terminating odd greedy expansion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℚ, x ∈ Set.Ioo 0 1 → Odd x.den →\n    ∃ t : ℕ, ∀ u : ℕ, t ≤ u → SteinOddGreedy.remainder { n | Odd n } x u = 0\n",
+    "state": "preparing",
+    "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
+  },
+  "target_id": "proposition"
+}

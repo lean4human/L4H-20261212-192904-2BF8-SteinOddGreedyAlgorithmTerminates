@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零和一都在开区间之外。原书更宽的范围可归约到此区间，理由见全文论证。",
+      "clause": "positive-proper-rational",
+      "conclusion": "这正是 Erdős 第 282 题第一问明写的初值范围。",
+      "definitions": "有理数类型对应题面的有理数，开区间成员关系同时给出严格正性和严格小于一。",
+      "dependencies": "定义域取自冻结双语题面、Erdős 第 282 题和固定上游主声明。",
+      "hypotheses": "初值的范围是开区间，随后还须满足既约分母为奇数。",
+      "nonvacuity": "三分之一同时满足区间条件和奇分母条件。",
+      "quantifiers": "全称量词遍历每个有理数，开区间条件限定需要终止的初值。",
+      "scope_and_credit": "Erdős 和 Graham 的书第 30 页转述 Stein 的提问，题库条目明确写出真分数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二分之一的既约分母是偶数，六分之二约分后得到奇分母三。",
+      "clause": "odd-reduced-denominator",
+      "conclusion": "Lean 的奇性前提与冻结题面的互素正分母表述等价。",
+      "definitions": "有理数的分母投影给出最简表示的正自然数分母。",
+      "dependencies": "此处使用 Mathlib 的规范有理数分母和自然数奇性。",
+      "hypotheses": "能写成奇分母与既约分母为奇数等价。约分只会把原来的奇分母除以一个奇因子，反向可直接取既约表示。",
+      "nonvacuity": "三分之二是满足奇分母条件的正真分数。",
+      "quantifiers": "每个满足区间条件的有理数都按其自身的既约分母检验奇偶性。",
+      "scope_and_credit": "原书第 30 页以奇数分母的分式叙述 Stein 的提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "题面的零步余数严格为正，所以有限终止的见证总能取为一次或更多次实际扣减。",
+      "clause": "initial-remainder",
+      "conclusion": "Lean 的输入对应题面的零步余数，函数索引零返回做完第一步的余数。",
+      "definitions": "最外层调用把题目的有理数直接传入余数函数，递归调用才传入扣减后的数。",
+      "dependencies": "该对应由最外层调用与冻结函数的两个自然数递归分支确定。",
+      "hypotheses": "初始有理数为正，所以第一次调用进入选分母的分支。",
+      "nonvacuity": "以三分之一为初值时，第一次扣减把余数变成零。",
+      "quantifiers": "对同一个给定初值，每个步数查询都从相同的初值开始。",
+      "scope_and_credit": "原书第 30 页的贪心规则以所表示的有理数作为最初的待扣减量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一属于初始集合。初值严格小于一且余数不增，所以分母一在所录范围内始终无法扣减。",
+      "clause": "odd-denominator-choice",
+      "conclusion": "每次实际扣减的单位分数都有正奇数分母。",
+      "definitions": "奇自然数恰是正奇整数在自然数中的表示，零不在该集合中。",
+      "dependencies": "这一限制来自目标中的奇数集合和余数函数的成员条件。",
+      "hypotheses": "成员关系约束每个选择，递归只从集合移除元素。",
+      "nonvacuity": "三是初始候选集合的元素，并可在初值三分之一时被选中。",
+      "quantifiers": "终止目标从所有奇自然数组成的集合开始，后续每一步从剩余集合取数。",
+      "scope_and_credit": "原书第 30 页把 Stein 问题的可用单位分数限制为奇分母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "倒数门槛允许相等。此时选出的单位分数会恰好用完余数。",
+      "clause": "least-admissible-denominator",
+      "conclusion": "选最小合资格分母等价于选最大的、扣除后余数仍非负的未用奇分母单位分数。",
+      "definitions": "对于正余数和正分母，单位分数不超过余数当且仅当余数的倒数不超过分母。非空自然数集合的下确界就是最小元素。",
+      "dependencies": "此处使用自然数良序、剩余奇数集合的无界性和正数取倒数的反序关系。",
+      "hypotheses": "每个有限正余数前缀只删去有限个奇数，仍有任意大的奇数达到倒数下界。",
+      "nonvacuity": "以三分之二为初值时，第一步选择三。扣除三分之一后，尚未用过且合资格的最小分母为五。",
+      "quantifiers": "规则在每个正余数上取全部合资格候选中的最小自然数。",
+      "scope_and_credit": "原书第 30 页第一段规定取最大的未用且使余数非负的单位分数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "余数归零后立即停止，已删除的分母不会经停止分支重入集合。",
+      "clause": "no-denominator-reuse",
+      "conclusion": "任意两次实际扣减的分母互异，与按历史列表排除相同。",
+      "definitions": "每次递归对当前集合减去所选分母的单元素集合，逐步得到所有未用奇数。",
+      "dependencies": "这一性质由候选集合的成员条件和每步集合差归纳得出。",
+      "hypotheses": "下一次选分母须属于递归收到的集合。",
+      "nonvacuity": "以三分之二为初值时，第一步以后余数为三分之一，但分母三已删除，第二步因此选择五。",
+      "quantifiers": "每个有限前缀的已选分母都从该前缀之后的候选中剔除。",
+      "scope_and_credit": "原书明确要求不重用。Louwsma 与 Martino 在其固定长度研究中采用允许重复的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结函数把非正输入统一返回零。目标从正数开始且在每次扣减后保持非负，所以该分支在可达路径上恰好表示零余数。",
+      "clause": "remainder-update",
+      "conclusion": "余数是初值减去此前实际选取的全部单位分数之和。第一次达到零后所有后续查询均返回零。",
+      "definitions": "右侧从当前有理数扣除所选自然数分母的单位分数，运算在有理数中进行。",
+      "dependencies": "正性和候选门槛保证余数非负。相减前可以使用两个奇分母的乘积作公分母，所以化简后分母仍为奇数。",
+      "hypotheses": "候选门槛保证新余数非负，所扣单位分数严格为正。",
+      "nonvacuity": "以三分之二为初值时，头两步的余数依次为三分之一和十五分之二。",
+      "quantifiers": "每一步都用当前余数重新算候选，再把扣减后的余数传给下一步。",
+      "scope_and_credit": "冻结递归与固定上游的余数递归使用相同的停止条件、选择条件和扣减。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "函数索引零即可见证一步终止。目标要求实际出现零，单有趋向零的无限序列无法提供见证。",
+      "clause": "finite-termination",
+      "conclusion": "有限步归零使所有后续查询都为零。反向把查询索引取成见证本身，就得到一次有限步归零。",
+      "definitions": "函数索引加一是允许的最大扣减次数，零余数由停止分支保持。",
+      "dependencies": "自然数上最终恒为零等价于存在一个阈值且所有更大或相等的索引为零。冻结目标用显式量词写出固定上游的最终等于零。",
+      "hypotheses": "初值严格为正，余数递归与实际扣减逐步一致，首次归零后零保持不变。",
+      "nonvacuity": "三分之一给出一步终止的见证，表明步数含义与题面一致。",
+      "quantifiers": "对每个合格初值分别存在一个自然数步数界，所有达到该界的索引都给出零余数。",
+      "scope_and_credit": "这是 Stein 提问的肯定命题。第 282 题另问一般候选集合的分类。Stewart 与 Breusch 的结果只保证存在某个有限表示。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "888eb7501ca6a06679cff7d98d0895a9cd0f7ee3e1e83a33ed4a7df80f5b0930",
+  "repository": "lean4human/L4H-20261212-192904-2BF8-SteinOddGreedyAlgorithmTerminates",
+  "reviewer_operation": "site-review-u9pGXxh4TUeK5P9zG5nohXtHUlk3EZZ13hr3X0katbI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书印刷页 30 第一段规定选取最大的未用且使新余数非负的单位分数，第三段询问互异奇分母贪心法是否总终止，印刷页 122 确认 Stein 一九五八年的私人通信。Erdős 第 282 题第一问及固定上游主声明明确限定正真分数。原书第三段只写奇分母分式。设初值至少为一，首步选分母一。若每步结束后余数总不小于刚选分母的倒数，则下一次会取相邻的下一个奇分母。因此会连续扣除所有奇数倒数。每个正奇数都小于它在正奇数序列中从一开始计数的序号的两倍。这些倒数之和因此由半个调和级数从下方控制并发散，所以有限步后余数必定小于刚选分母的倒数。若此时余数为零，算法已停止。若仍为正，它严格小于一，且因只扣除了奇分母分数而保有奇数既约分母。此前用过的分母都不超过刚用的分母，故它们的倒数都大于当前余数，之后也始终过大。从全部奇数重新开始选择会逐步得到同样的尾部。因此正真分数命题蕴含原书较宽的正输入命题，反向由取子范围立即得到。冻结余数函数在本题可达状态逐步实现原规则，最终恒零与有限归零双向等价。第 282 题另列的一般候选集合问题另有量词，Stewart 和 Breusch 的表示存在性以及 Louwsma 和 Martino 的固定长度结果均作为背景收录。",
+  "source_digest": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd",
+  "target_id": "proposition"
+}
