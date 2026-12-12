@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192904-2BF8-SteinOddGreedyAlgorithmTerminates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set the initial remainder to $r_0=x$. Whenever $r_k>0$, let $n_k$ be the least positive odd integer absent from $n_0,\\ldots,n_{k-1}$ for which $1/n_k\\le r_k$. Set $r_{k+1}=r_k-1/n_k$ and stop when the remainder is zero.\n\nDoes some finite step reach $r_k=0$ for every $x$ satisfying the assumptions?",
+          "title": "Stein’s question on termination of the odd greedy algorithm for Egyptian fractions",
+          "value": "The proposition makes the choice of each successive denominator precise. It asks whether the prescribed greedy expansion terminates for every rational with an odd reduced denominator in the stated interval."
+        },
+        "zh": {
+          "statement": "令初始余数为 $r_0=x$。当 $r_k>0$ 时，在尚未出现在 $n_0,\\ldots,n_{k-1}$ 中、且满足 $1/n_k\\le r_k$ 的正奇数中选取最小的 $n_k$。令 $r_{k+1}=r_k-1/n_k$。余数为零时停止。\n\n对满足假设的每个 $x$，上述算法是否都会在有限步后达到 $r_k=0$？",
+          "title": "Stein 的奇分母埃及分数贪心算法终止问题",
+          "value": "这一命题明确规定每一步如何选择分母，并检验对区间内每个既约分母为奇数的有理数，按此规则得到的展开是否都能在有限步后终止。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. K. Stein"
+        ],
+        "locator": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Section 4, page 30, Stein’s question in the third paragraph. Page 122 records Stein’s 1958 personal communication.",
+        "path": "README.md",
+        "prior_credit": "S. K. Stein posed the question, as recorded by Paul Erdős and Ronald L. Graham. B. M. Stewart and R. Breusch independently proved existence of finite expansions with distinct odd denominators in 1954. Joel Louwsma and Joseph Martino later obtained results for prescribed finite lengths under a convention that permits repetitions.",
+        "revision": "2152ba72e0c1414768158f45064a4202fb50dfad",
+        "sha256": "7622bd1b50da5a2b62c9b16bb3fba2689a6a3e074de479a6676790611db5daec"
+      },
+      "state": "preparing",
+      "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
+    }
+  }
 }
