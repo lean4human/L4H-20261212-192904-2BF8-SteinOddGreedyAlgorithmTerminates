@@ -24,6 +24,30 @@
           "value": "这一命题明确规定每一步如何选择分母，并检验对区间内每个既约分母为奇数的有理数，按此规则得到的展开是否都能在有限步后终止。"
         }
       },
+      "review": {
+        "boundary_cases": "零和一在初值范围之外。一是奇数，但其倒数在正真分数的所有可达步都过大。减到零时可以立即停止。非正输入的兜底分支在可达路径只接收零。",
+        "correspondence": {
+          "conclusion": "每个合格初值都有一个有限的归零步数。冻结目标把上游的最终为零直接写成存在索引阈值，其后的全部余数均为零。",
+          "correspondence": "允许集合始于全部奇自然数。正余数时合资格集合始终非空，扣减保持非负。余数达到零后保留为零，因此有限次首次归零与上游的最终恒零等价。",
+          "definitions": "冻结 Lean 保留上游余数函数的递归。对正余数，从当前集合选倒数不超过余数的最小分母，扣除其倒数并将它从集合删除。",
+          "hypotheses": "输入是严格在零和一之间的有理数，其最简正分母为奇数。一个有理数有奇分母表示当且仅当其最简分母为奇数。",
+          "reviewer": "site-review-u9pGXxh4TUeK5P9zG5nohXtHUlk3EZZ13hr3X0katbI",
+          "scope": "审核针对第 282 题第一问，涵盖 Stein 的互异奇分母规则。原书的全部正有理数表述仍可由正真分数情形推出。中英冻结题面及假设各十四处公式均通过同版 KaTeX 严格解析。",
+          "source_statement": "Erdős 和 Graham 一九八〇年著作第 4 节印刷页 30 第一段和第三段分别给出贪心规则和 Stein 的奇分母问题。印刷页 122 将一九五八年的引文记为 Stein 的私人通信。Erdős 第 282 题的第一问明确写出正真分数范围。"
+        },
+        "dependencies": "冻结余数函数使用 Mathlib，定义主体保留固定上游的候选条件、扣减和递归。导入与声明名称有所调整。冻结目标展开上游最终相等的自然数量词。学术引文中的表示存在性和有限长度结果提供背景。Lean 的编译核验由服务端负责。",
+        "domains": "初值和余数在有理数中取值，分母和步数在自然数中取值。上游和冻结余数函数都以自然数集合表示当前可用分母，目标把初始集合固定为奇自然数。",
+        "evidence": {
+          "audit_sha256": "4594c4bd6e56bebf744b41cc60ea66e94f2e7b2971ad907209a465b4af0b9c02",
+          "owner_pull_request": 1,
+          "proposal_sha256": "888eb7501ca6a06679cff7d98d0895a9cd0f7ee3e1e83a33ed4a7df80f5b0930"
+        },
+        "nonvacuity": "三分之一满足全部输入前提并一步归零。任何有限步后若余数仍正，未用奇数仍无界，所以候选非空。",
+        "preparer": "site-publication-064eca1a5f0883d1f90ad1b433bd94db90006c4f",
+        "reviewer": "site-review-u9pGXxh4TUeK5P9zG5nohXtHUlk3EZZ13hr3X0katbI",
+        "source_sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd",
+        "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
+      },
       "source": {
         "authors": [
           "S. K. Stein"
@@ -34,7 +58,7 @@
         "revision": "064eca1a5f0883d1f90ad1b433bd94db90006c4f",
         "sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
     }
   }
