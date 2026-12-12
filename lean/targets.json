@@ -31,8 +31,8 @@
         "locator": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Section 4, page 30, Stein’s question in the third paragraph. Page 122 records Stein’s 1958 personal communication.",
         "path": "README.md",
         "prior_credit": "S. K. Stein posed the question, as recorded by Paul Erdős and Ronald L. Graham. B. M. Stewart and R. Breusch independently proved existence of finite expansions with distinct odd denominators in 1954. Joel Louwsma and Joseph Martino later obtained results for prescribed finite lengths under a convention that permits repetitions.",
-        "revision": "2152ba72e0c1414768158f45064a4202fb50dfad",
-        "sha256": "7622bd1b50da5a2b62c9b16bb3fba2689a6a3e074de479a6676790611db5daec"
+        "revision": "064eca1a5f0883d1f90ad1b433bd94db90006c4f",
+        "sha256": "642a7a73f48dec79d0264fb0ab8b8c2bc7021ad8bd3569743da474cc949674cd"
       },
       "state": "preparing",
       "target_digest": "199f0f0231b4bedec1dc30e1381aaa8006d3d51bb0661a4f4705082e817dc479"
